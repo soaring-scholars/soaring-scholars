@@ -28,7 +28,6 @@
       <li><a href="services.html">Services</a></li>
       <li><a href="community.html">Community</a></li>
       <li><a href="educators.html" class="active">Educators</a></li>
-      <li><a href="experts.html">Find Your Experts</a></li>
       <li><a href="index.html#hero-newsletter-form">Newsletter</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li><a href="https://calendly.com/janelle-soaringscholars/connection" target="_blank" class="nav-cta">Book a
@@ -44,7 +43,6 @@
     <a href="services.html">Services</a>
     <a href="community.html">Community</a>
     <a href="educators.html">Educators</a>
-    <a href="experts.html">Find Your Experts</a>
     <a href="index.html#hero-newsletter-form">Newsletter</a>
     <a href="contact.html">Contact</a>
     <a href="https://calendly.com/janelle-soaringscholars/connection" target="_blank">Book a Consultation</a>
@@ -103,7 +101,7 @@
           <p>Answer a few quick questions about your curriculum, campus context, and biggest instructional challenges.
             Janelle will review your responses and connect you to workshops, coaching, or resources that directly
             address your needs.</p>
-          <!-- TEACHER HQIM NEEDS ASSESSMENT FORM — Formspree xeewzjzg -->
+          <!-- TEACHER HQIM NEEDS ASSESSMENT FORM — sends to Google Sheet (assets/forms.js) -->
           <div id="teacher-success" style="display:none;text-align:center;padding:2rem;">
             <div style="font-size:2.5rem;margin-bottom:0.75rem;"><span class="gold-sq"></span></div>
             <h4 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy);margin-bottom:0.5rem;">
@@ -115,7 +113,6 @@
             style="display:none;background:#fff3f3;border:1px solid #f5c6c6;border-radius:4px;padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.84rem;color:#c0392b;">
             Something went wrong. Please try again or email janelle@soaringscholars.org.</div>
           <form id="teacher-assessment-form">
-            <input type="hidden" name="_subject" value="[TEACHER HQIM ASSESSMENT] New Submission" />
 
             <div class="form-group"><label>Your Name *</label><input type="text" name="teacher_name"
                 placeholder="First and last name" required /></div>
@@ -285,12 +282,13 @@
       <div class="footer-logo"><img src="soaring-scholars-logo.png" alt="Soaring Scholars LLC" /></div>
       <div class="footer-nav"><a href="index.html">Home</a><a href="about.html">About</a><a
           href="services.html">Services</a><a href="community.html">Community</a><a
-          href="educators.html">Educators</a><a href="experts.html">Find Your Experts</a><a
+          href="educators.html">Educators</a><a
           href="contact.html">Contact</a></div>
       <p class="footer-copy">&copy; 2026 Soaring Scholars LLC &middot; soaringscholars.org</p>
     </footer>
 
   <script src="assets/nav.js"></script>
+  <script src="assets/forms.js"></script>
   <script>
     /* Teacher HQIM Assessment submission */
     document.getElementById('teacher-assessment-form').addEventListener('submit', async function (e) {
@@ -306,13 +304,11 @@
         var question = group.querySelector('.likert-label');
         if (checked && question) {
           formData.delete(checked.name);
-          formData.append(question.textContent.trim(), checked.value);
+          formData.append(question.textContent.replace(/\s+/g, ' ').trim(), checked.value);
         }
       });
       try {
-        var res = await fetch('https://formspree.io/f/xgojzevb', {
-          method: 'POST', body: formData, headers: { 'Accept': 'application/json' }
-        });
+        var res = await sendToSheet('Teacher Needs Assessment', formData);
         if (res.ok) { e.target.style.display = 'none'; success.style.display = 'block'; }
         else { error.style.display = 'block'; btn.disabled = false; btn.textContent = 'Submit Assessment'; }
       } catch (err) { error.style.display = 'block'; btn.disabled = false; btn.textContent = 'Submit Assessment'; }

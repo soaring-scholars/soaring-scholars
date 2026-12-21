@@ -28,7 +28,6 @@
       <li><a href="services.html">Services</a></li>
       <li><a href="community.html" class="active">Community</a></li>
       <li><a href="educators.html">Educators</a></li>
-      <li><a href="experts.html">Find Your Experts</a></li>
       <li><a href="index.html#hero-newsletter-form">Newsletter</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li><a href="https://calendly.com/janelle-soaringscholars/connection" target="_blank" class="nav-cta">Book a
@@ -44,7 +43,6 @@
     <a href="services.html">Services</a>
     <a href="community.html">Community</a>
     <a href="educators.html">Educators</a>
-    <a href="experts.html">Find Your Experts</a>
     <a href="index.html#hero-newsletter-form">Newsletter</a>
     <a href="contact.html">Contact</a>
     <a href="https://calendly.com/janelle-soaringscholars/connection" target="_blank">Book a Consultation</a>
@@ -66,8 +64,7 @@
               need.</p>
             <div class="resource-tags"><span class="resource-tag">School Navigation</span><span
                 class="resource-tag">STEM Enrichment</span><span class="resource-tag">Parent Advocacy</span><span
-                class="resource-tag">Workshop Access</span><span class="resource-tag">Understanding IEPs &amp;
-                504s</span><span class="resource-tag">Family Resources</span><span class="resource-tag">Educator
+                class="resource-tag">Workshop Access</span><span class="resource-tag">Family Resources</span><span class="resource-tag">Educator
                 Support</span></div>
           </div>
           <div class="how-it-works">
@@ -104,7 +101,7 @@
           <h3>Community &amp; Parent Needs Assessment</h3>
           <p>Answer a few quick questions about your child's needs and we will match you with the right resources,
             experts, and upcoming workshops.</p>
-          <!-- COMMUNITY NEEDS ASSESSMENT FORM — Formspree xeewzjzg -->
+          <!-- COMMUNITY NEEDS ASSESSMENT FORM — sends to Google Sheet (assets/forms.js) -->
           <div id="community-success" style="display:none;text-align:center;padding:2rem;">
             <div style="font-size:2.5rem;margin-bottom:0.75rem;"><span class="gold-sq"></span></div>
             <h4 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy);margin-bottom:0.5rem;">
@@ -117,8 +114,6 @@
             style="display:none;background:#fff3f3;border:1px solid #f5c6c6;border-radius:4px;padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.84rem;color:#c0392b;">
             Something went wrong. Please try again or email janelle@soaringscholars.org.</div>
           <form id="community-assessment-form">
-            <input type="hidden" name="_subject" value="[COMMUNITY NEEDS ASSESSMENT] New Submission" />
-            <input type="hidden" name="_replyto" id="assessment-replyto" />
 
             <div class="form-group"><label>Parent or Guardian Name *</label><input type="text" name="parent_name"
                 placeholder="First and last name" required /></div>
@@ -253,30 +248,30 @@
         <p class="section-body">Leave your information and we will be in touch with workshops, events, and expert
           referrals tailored to your community.</p>
         <div class="capture-grid">
-          <div class="capture-card">
+          <form class="capture-card" id="radar-form">
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
             <h3>Community Member Info</h3>
             <p>Share your basic information so we can route the right resources to you. No spam. No selling your data.
               Just support.</p>
-            <div class="form-group"><label>First Name</label><input type="text" placeholder="First name" /></div>
-            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Last name" /></div>
-            <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com" />
+            <div class="form-group"><label>First Name</label><input type="text" name="first_name" placeholder="First name" required /></div>
+            <div class="form-group"><label>Last Name</label><input type="text" name="last_name" placeholder="Last name" required /></div>
+            <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="your@email.com" required />
             </div>
-            <div class="form-group"><label>Phone Number (Optional)</label><input type="tel"
+            <div class="form-group"><label>Phone Number (Optional)</label><input type="tel" name="phone"
                 placeholder="(XXX) XXX-XXXX" /></div>
-            <div class="form-group"><label>Your Role</label><select>
+            <div class="form-group"><label>Your Role</label><select name="role">
                 <option value="">Select your role</option>
                 <option>Parent / Guardian</option>
                 <option>Community Member</option>
                 <option>Student</option>
                 <option>Other</option>
               </select></div>
-            <div class="form-group"><label>School District (Optional)</label><input type="text"
+            <div class="form-group"><label>School District (Optional)</label><input type="text" name="district"
                 placeholder="District or school name" /></div>
-            <button class="form-submit"
-              onclick="alert('Placeholder: Connect this to your form backend or Typeform.')">Submit My
-              Information</button>
+            <button type="submit" class="form-submit" id="radar-submit-btn">Submit My Information</button>
+            <p id="radar-status" class="form-note" style="font-weight:600;"></p>
             <p class="form-note">Your information stays with Soaring Scholars LLC only.</p>
-          </div>
+          </form>
           <div>
             <div style="background:var(--navy);border-radius:8px;padding:2rem;margin-bottom:1.4rem;">
               <h3
@@ -308,7 +303,6 @@
         <p>Subscribe to the Soaring Scholars newsletter and receive upcoming workshop announcements, advocacy tools, and
           education resources directly to your inbox.</p>
         <form id="community-newsletter-form" class="newsletter-form" style="flex-wrap:wrap;">
-          <input type="hidden" name="_subject" value="New Soaring Scholars Newsletter Signup">
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
           <input type="email" name="email" placeholder="Enter your email address" required />
           <button type="submit" id="community-newsletter-btn">Subscribe</button>
@@ -317,47 +311,6 @@
         <div class="newsletter-tags"><span class="newsletter-tag">Workshop Announcements</span><span
             class="newsletter-tag">STEM Events</span><span class="newsletter-tag">Advocacy Tips</span><span
             class="newsletter-tag">Parent Resources</span><span class="newsletter-tag">Educator Tools</span></div>
-      </div>
-    </section>
-    <!-- ===== RELOCATING FAMILIES ===== -->
-    <section class="relocation-section">
-      <div class="section-inner">
-        <p class="section-label">New City. New School.</p>
-        <h2 class="section-title">Relocating? <em>We've Got You.</em></h2>
-        <p class="section-body">Relocating families deserve more than a school address. Soaring Scholars walks alongside
-          you to navigate school options, connect your child to community, and ensure they have every resource needed to
-          succeed from day one in their new home.</p>
-        <div class="relocation-grid">
-
-          <div class="relocation-card">
-            <div class="relocation-icon"><span class="gold-sq"></span></div>
-            <h3>School Navigation</h3>
-            <p>We identify the best public, private, charter, or homeschool environment for your child. We explain
-              school ratings and help you make a confident, informed decision.</p>
-          </div>
-
-          <div class="relocation-card">
-            <div class="relocation-icon"><span class="gold-sq"></span></div>
-            <h3>Mentoring</h3>
-            <p>Mentoring and coaching students through academic success. We connect your child to mentors who invest in
-              their growth and build lasting confidence.</p>
-          </div>
-
-          <div class="relocation-card">
-            <div class="relocation-icon"><span class="gold-sq"></span></div>
-            <h3>Social Development</h3>
-            <p>Building the social skills every child needs to thrive, especially during major life transitions like
-              moving to a new city and school.</p>
-          </div>
-
-        </div>
-        <div style="background:var(--navy);border-radius:8px;padding:2.25rem;margin-top:2.5rem;text-align:center;">
-          <p
-            style="font-family:'Playfair Display',serif;font-size:clamp(1rem,2vw,1.25rem);color:var(--white);font-style:italic;line-height:1.65;max-width:820px;margin:0 auto 1.75rem;">
-            Are you a realtor serving families on the move? Partner with Soaring Scholars to make sure every family you
-            serve has the educational support they need from day one.</p>
-          <a href="mailto:Janelle@soaringscholars.org" class="btn-primary">Partner With Us</a>
-        </div>
       </div>
     </section>
 
@@ -373,12 +326,13 @@
       <div class="footer-logo"><img src="soaring-scholars-logo.png" alt="Soaring Scholars LLC" /></div>
       <div class="footer-nav"><a href="index.html">Home</a><a href="about.html">About</a><a
           href="services.html">Services</a><a href="community.html">Community</a><a
-          href="educators.html">Educators</a><a href="experts.html">Find Your Experts</a><a
+          href="educators.html">Educators</a><a
           href="contact.html">Contact</a></div>
       <p class="footer-copy">&copy; 2026 Soaring Scholars LLC &middot; soaringscholars.org</p>
     </footer>
 
   <script src="assets/nav.js"></script>
+  <script src="assets/forms.js"></script>
   <script>
     /* Community page newsletter signup */
     document.getElementById('community-newsletter-form').addEventListener('submit', async function (e) {
@@ -388,9 +342,7 @@
       status.textContent = '';
       btn.disabled = true; btn.textContent = 'Subscribing...';
       try {
-        var res = await fetch('https://formspree.io/f/xgojzevb', {
-          method: 'POST', body: new FormData(e.target), headers: { 'Accept': 'application/json' }
-        });
+        var res = await sendToSheet('Newsletter (Community)', new FormData(e.target));
         if (res.ok) {
           status.style.color = 'var(--navy)';
           status.textContent = "You're in! Thanks for joining.";
@@ -414,25 +366,43 @@
       var error = document.getElementById('community-error');
       error.style.display = 'none';
       btn.disabled = true; btn.textContent = 'Sending...';
-      // Mirror email into _replyto so Janelle can reply directly to the submitter
-      var emailField = e.target.querySelector('[name="email"]');
-      if (emailField) document.getElementById('assessment-replyto').value = emailField.value;
       var formData = new FormData(e.target);
       e.target.querySelectorAll('.likert-group').forEach(function (group) {
         var checked = group.querySelector('input[type="radio"]:checked');
         var question = group.querySelector('.likert-label');
         if (checked && question) {
           formData.delete(checked.name);
-          formData.append(question.textContent.trim(), checked.value);
+          formData.append(question.textContent.replace(/\s+/g, ' ').trim(), checked.value);
         }
       });
       try {
-        var res = await fetch('https://formspree.io/f/xgojzevb', {
-          method: 'POST', body: formData, headers: { 'Accept': 'application/json' }
-        });
+        var res = await sendToSheet('Community Needs Assessment', formData);
         if (res.ok) { e.target.style.display = 'none'; success.style.display = 'block'; }
         else { error.style.display = 'block'; btn.disabled = false; btn.textContent = 'Submit Assessment'; }
       } catch (err) { error.style.display = 'block'; btn.disabled = false; btn.textContent = 'Submit Assessment'; }
+    });
+    /* Get on Our Radar submission */
+    document.getElementById('radar-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var btn = document.getElementById('radar-submit-btn');
+      var status = document.getElementById('radar-status');
+      status.textContent = '';
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        var res = await sendToSheet('Get on Our Radar', new FormData(e.target));
+        if (res.ok) {
+          status.style.color = 'var(--navy)';
+          status.textContent = "Thank you! Janelle will be in touch soon.";
+          e.target.reset();
+        } else {
+          status.style.color = '#b00020';
+          status.textContent = 'Something went wrong. Please try again or email janelle@soaringscholars.org.';
+        }
+      } catch (err) {
+        status.style.color = '#b00020';
+        status.textContent = 'Something went wrong. Please try again or email janelle@soaringscholars.org.';
+      }
+      btn.disabled = false; btn.textContent = 'Submit My Information';
     });
   </script>
 </body>

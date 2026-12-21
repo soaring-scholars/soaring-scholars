@@ -510,6 +510,7 @@ body{background:#F7F3EE;color:#1a1714;font-family:'DM Sans',sans-serif;min-heigh
 
 </div><!-- /page -->
 
+<script src="assets/forms.js"></script>
 <script>
 // ── PRE-FILL FROM URL PARAMS ─────────────────────────
 window.addEventListener('DOMContentLoaded',()=>{
@@ -816,8 +817,29 @@ function showResults(){
     });
   },100);
 
+  // Send results to Janelle's Google Sheet
+  sendResults(total, band);
+
   // Start countdown
   startRedirectCountdown();
+}
+
+// ── SEND RESULTS (Google Sheet, via assets/forms.js) ──
+function sendResults(total, band){
+  const fd = new FormData();
+  fd.append('name', userData.fullName||'');
+  fd.append('email', userData.em||'');
+  fd.append('role', userData.ro||'');
+  fd.append('district', userData.di||'');
+  fd.append('total_score', `${total} / 100`);
+  fd.append('results_band', `${band.band}: ${band.title}`);
+  DOMAINS.forEach((d,i)=>{
+    fd.append(`Domain ${d.num}: ${d.name}`, `${getDomainScore(i)} / ${d.max}`);
+    d.questions.forEach((q,qIdx)=>{
+      fd.append(`Q${getGlobalQNum(i,qIdx)}. ${q}`, answers[`d${i}_q${qIdx}`] || '');
+    });
+  });
+  sendToSheet('HQIM Self-Assessment', fd).catch(()=>{});
 }
 
 // ── COUNTDOWN & REDIRECT ────────────────────────────
